@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TechReel AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>TechReel AI 🚀</h1>
+    <p>Make your scrolling more useful</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>📱 Analyze Your Reels</h2>
+
+        <p>
+            Enter the Reels you recently watched.
+            Enter one Reel description per line.
+        </p>
+
+        <br>
+
+        <div class="sample-reels">
+
+   <div class="sample-reels">
+
+    <label>
+        <input type="checkbox" value="Funny Java debugging meme">
+        <span>Java Programming Meme</span>
+    </label>
+
+    <label>
+        <input type="checkbox" value="Daily life of a software engineer">
+        <span>Software Engineer Lifestyle</span>
+    </label>
+
+    <label>
+        <input type="checkbox" value="Funny coding interview joke">
+        <span>Coding Interview Joke</span>
+    </label>
+
+    <label>
+        <input type="checkbox" value="Laptop comparison for programmers">
+        <span>Laptop Comparison</span>
+    </label>
+
+    <label>
+        <input type="checkbox" value="How AI coding assistants help developers">
+        <span>AI Coding Assistant</span>
+    </label>
+
+    <label>
+        <input type="checkbox" value="Tips for becoming a software developer">
+        <span>Developer Career Advice</span>
+    </label>
+
+    <label>
+        <input type="checkbox" value="New technology and gadget news">
+        <span>Tech News</span>
+    </label>
+
+    <label>
+        <input type="checkbox" value="Funny gaming technology meme">
+        <span>Gaming Tech Meme</span>
+    </label>
+
+</div>
+</div>
+
+<textarea
+    id="reels"
+    placeholder="Or enter your own Reel descriptions, one per line..."></textarea>
+
+        <button onclick="analyzeReels()">
+            🔍 Analyze My Interests
+        </button>
+
+    </div>
+
+
+    <div class="card result" id="result">
+
+        <h2>🎯 AI Recommendation</h2>
+
+        <div class="result-box">
+            <span class="label">INTEREST DETECTED</span>
+            <p id="interest"></p>
+        </div>
+
+        <div class="result-box">
+            <span class="label">WHY</span>
+            <p id="why"></p>
+        </div>
+
+        <div class="result-box">
+            <span class="label">
+                RECOMMENDED TECH REEL
+            </span>
+
+            <p class="recommendation"
+               id="recommendation"></p>
+        </div>
+
+
+        <div class="details">
+
+            <div class="detail">
+                <span class="label">CATEGORY</span>
+                <p id="category"></p>
+            </div>
+
+            <div class="detail">
+                <span class="label">DIFFICULTY</span>
+                <p id="difficulty"></p>
+            </div>
+
+            <div class="detail">
+                <span class="label">CONFIDENCE</span>
+                <p id="confidence"></p>
+            </div>
+
+        </div>
+
+
+        <div class="result-box">
+
+    <span class="label">
+        🛡️ RECOMMENDATION QUALITY
+    </span>
+
+    <div class="quality-details">
+
+    <div>
+        <strong>Educational Value</strong>
+        <p id="educational_value"></p>
+    </div>
+
+    <div>
+        <strong>Hype Risk</strong>
+        <p id="hype_score">0/10</p>
+    </div>
+
+    <div>
+        <strong>Hype Filter</strong>
+        <p id="hype_filter"></p>
+    </div>
+
+    <div>
+        <strong>Final Score</strong>
+        <p id="final_score"></p>
+    </div>
+
+</div>
+<div class="result-box">
+
+    <span class="label">
+        🧠 DECISION EXPLANATION
+    </span>
+
+    <div class="quality-details">
+
+        <div>
+            <strong>Candidates Evaluated</strong>
+            <p id="candidates_evaluated"></p>
+        </div>
+
+        <div>
+            <strong>Hype Candidates Rejected</strong>
+            <p id="rejected_candidates"></p>
+        </div>
+
+        <div>
+            <strong>Why Selected</strong>
+            <p id="selected_reason"></p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+async function analyzeReels() {
+
+    const textarea =
+        document.getElementById("reels").value;
+
+    // Get selected sample Reels
+    const selectedReels =
+        Array.from(
+            document.querySelectorAll(
+                '.sample-reels input:checked'
+            )
+        ).map(
+            checkbox => checkbox.value
+        );
+
+    // Get manually entered Reels
+    const manualReels =
+        textarea
+        .split("\n")
+        .map(reel => reel.trim())
+        .filter(
+            reel => reel.length > 0
+        );
+
+    // Combine both
+    const reels = [
+        ...selectedReels,
+        ...manualReels
+    ];
+
+    // Need at least 3 Reels
+    if (reels.length < 3) {
+
+        alert(
+            "Please select or enter at least 3 Reels."
+        );
+
+        return;
+    }
+
+    try {
+
+        const response =
+            await fetch(
+                "/analyze",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        reels: reels
+                    })
+                }
+            );
+
+        const data =
+            await response.json();
+
+        if (data.error) {
+
+            alert(data.error);
+
+            return;
+        }
+
+        document.getElementById(
+            "interest"
+        ).textContent =
+            data.interest;
+
+        document.getElementById(
+            "why"
+        ).textContent =
+            data.why;
+
+        document.getElementById(
+            "recommendation"
+        ).textContent =
+            data.recommendation;
+
+        document.getElementById(
+            "category"
+        ).textContent =
+            data.category;
+
+        document.getElementById(
+            "difficulty"
+        ).textContent =
+            data.difficulty;
+
+        document.getElementById(
+            "confidence"
+        ).textContent =
+            data.confidence;
+
+      document.getElementById(
+    "educational_value"
+).textContent =
+    data.educational_value + "/10";
+
+document.getElementById(
+    "hype_filter"
+).textContent =
+    data.is_hype
+        ? "⚠️ Hype Detected"
+        : "✅ Passed";
+
+document.getElementById(
+    "final_score"
+).textContent =
+    data.final_score;
+document.getElementById(
+    "candidates_evaluated"
+).textContent =
+    data.candidates_evaluated;
+
+document.getElementById(
+    "rejected_candidates"
+).textContent =
+    data.rejected_candidates.length;
+
+document.getElementById(
+    "selected_reason"
+).textContent =
+    data.selected_reason;
+        document.getElementById(
+            "result"
+        ).style.display =
+            "block";
+
+        document.getElementById(
+            "result"
+        ).scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+    catch (error) {
+
+        alert(
+            "Something went wrong. " +
+            "Make sure the Flask server is running."
+        );
+
+        console.error(error);
+    }
+}
+
+</script>
+
+</body>
+</html>

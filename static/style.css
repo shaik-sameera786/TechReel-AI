@@ -1,0 +1,176 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #1f2937;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 38px;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 17px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 180px;
+    padding: 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    resize: vertical;
+    font-size: 15px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.result {
+    display: none;
+}
+
+.result-box {
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 12px;
+}
+
+.label {
+    font-weight: bold;
+    color: #1e40af;
+}
+
+.recommendation {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.detail {
+    background: white;
+    border: 1px solid #e5e7eb;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+    .details {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+}
+.sample-reels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(250px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.sample-reels label {
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.sample-reels label:hover {
+    background: #eef2ff;
+}
+
+.sample-reels input {
+    margin-right: 8px;
+}
+
+@media (max-width: 600px) {
+    .sample-reels {
+        grid-template-columns: 1fr;
+    }
+}
+/* Recommendation Quality & Decision Explanation */
+
+.quality-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.quality-details > div {
+    background: white;
+    border: 1px solid #e5e7eb;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.quality-details strong {
+    display: block;
+    color: #1e40af;
+    margin-bottom: 6px;
+}
+
+.quality-details p {
+    margin: 0;
+    color: #1f2937;
+}
+
+@media (max-width: 600px) {
+    .quality-details {
+        grid-template-columns: 1fr;
+    }
+}
