@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>TechReel AI</title>
+    <title>TechReel AI | Smarter Technology Recommendations</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
@@ -12,336 +12,353 @@
 
 <body>
 
-<header>
-    <h1>TechReel AI 🚀</h1>
-    <p>Make your scrolling more useful</p>
-</header>
+<!-- Navigation -->
+<nav class="navbar">
+    <a href="#" class="logo">TechReel <span>AI</span></a>
 
-<div class="container">
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#analyzer">Analyze</a>
+        <a href="#about">About</a>
+    </div>
+</nav>
 
-    <div class="card">
+<!-- Hero Section -->
+<section class="hero" id="home">
 
-        <h2>📱 Analyze Your Reels</h2>
+    <div class="hero-content">
+        <span class="hero-tag">AI-POWERED TECHNOLOGY</span>
+
+        <h1>
+            Make Your Scrolling<br>
+            <span>More Meaningful.</span>
+        </h1>
 
         <p>
-            Enter the Reels you recently watched.
-            Enter one Reel description per line.
+            Discover your technology interests through AI.
+            Get smarter, educational and personalized tech
+            recommendations based on the Reels you watch.
         </p>
 
-        <br>
+        <a href="#analyzer" class="hero-button">
+            Explore Your Interests →
+        </a>
+    </div>
 
-        <div class="sample-reels">
+    <div class="hero-visual">
+        <div class="visual-card">
+            <div class="visual-icon">🤖</div>
+            <h3>TechReel AI</h3>
+            <p>Understand your interests. Learn something new.</p>
+            <div class="visual-line"></div>
+            <div class="visual-line short"></div>
+            <div class="visual-bottom">Smart Recommendations ✨</div>
+        </div>
+    </div>
 
-   <div class="sample-reels">
+</section>
 
-    <label>
-        <input type="checkbox" value="Funny Java debugging meme">
-        <span>Java Programming Meme</span>
-    </label>
+<!-- Features -->
+<section class="features-section" id="features">
 
-    <label>
-        <input type="checkbox" value="Daily life of a software engineer">
-        <span>Software Engineer Lifestyle</span>
-    </label>
+    <div class="section-heading">
+        <span>WHAT WE OFFER</span>
+        <h2>Smarter Recommendations</h2>
+        <p>Turn your watching habits into learning opportunities.</p>
+    </div>
 
-    <label>
-        <input type="checkbox" value="Funny coding interview joke">
-        <span>Coding Interview Joke</span>
-    </label>
+    <div class="features-grid">
 
-    <label>
-        <input type="checkbox" value="Laptop comparison for programmers">
-        <span>Laptop Comparison</span>
-    </label>
+        <div class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>Interest Detection</h3>
+            <p>Identify your broader technology interests from Reel descriptions.</p>
+        </div>
 
-    <label>
-        <input type="checkbox" value="How AI coding assistants help developers">
-        <span>AI Coding Assistant</span>
-    </label>
+        <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Smart Recommendations</h3>
+            <p>Discover educational technology content based on your interests.</p>
+        </div>
 
-    <label>
-        <input type="checkbox" value="Tips for becoming a software developer">
-        <span>Developer Career Advice</span>
-    </label>
-
-    <label>
-        <input type="checkbox" value="New technology and gadget news">
-        <span>Tech News</span>
-    </label>
-
-    <label>
-        <input type="checkbox" value="Funny gaming technology meme">
-        <span>Gaming Tech Meme</span>
-    </label>
-
-</div>
-</div>
-
-<textarea
-    id="reels"
-    placeholder="Or enter your own Reel descriptions, one per line..."></textarea>
-
-        <button onclick="analyzeReels()">
-            🔍 Analyze My Interests
-        </button>
+        <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>Hype Filtering</h3>
+            <p>Evaluate recommendation quality and filter out hype-based content.</p>
+        </div>
 
     </div>
 
+</section>
 
-    <div class="card result" id="result">
+<!-- Analyzer -->
+<section class="analyzer-section" id="analyzer">
 
-        <h2>🎯 AI Recommendation</h2>
+    <div class="section-heading">
+        <span>TRY TECHREEL AI</span>
+        <h2>Discover Your Tech Interests</h2>
+        <p>Select or enter at least three Reels to analyze your interests.</p>
+    </div>
 
-        <div class="result-box">
-            <span class="label">INTEREST DETECTED</span>
-            <p id="interest"></p>
-        </div>
+    <div class="container">
 
-        <div class="result-box">
-            <span class="label">WHY</span>
-            <p id="why"></p>
-        </div>
+        <div class="card">
 
-        <div class="result-box">
-            <span class="label">
-                RECOMMENDED TECH REEL
-            </span>
+            <h2>📱 Analyze Your Reels</h2>
 
-            <p class="recommendation"
-               id="recommendation"></p>
-        </div>
+            <p>
+                Select the Reels you recently watched or enter
+                your own descriptions below.
+            </p>
 
+            <div class="sample-reels">
 
-        <div class="details">
+                <label>
+                    <input type="checkbox" value="Funny Java debugging meme">
+                    <span>Java Programming Meme</span>
+                </label>
 
-            <div class="detail">
-                <span class="label">CATEGORY</span>
-                <p id="category"></p>
+                <label>
+                    <input type="checkbox" value="Daily life of a software engineer">
+                    <span>Software Engineer Lifestyle</span>
+                </label>
+
+                <label>
+                    <input type="checkbox" value="Funny coding interview joke">
+                    <span>Coding Interview Joke</span>
+                </label>
+
+                <label>
+                    <input type="checkbox" value="Laptop comparison for programmers">
+                    <span>Laptop Comparison</span>
+                </label>
+
+                <label>
+                    <input type="checkbox" value="How AI coding assistants help developers">
+                    <span>AI Coding Assistant</span>
+                </label>
+
+                <label>
+                    <input type="checkbox" value="Tips for becoming a software developer">
+                    <span>Developer Career Advice</span>
+                </label>
+
+                <label>
+                    <input type="checkbox" value="New technology and gadget news">
+                    <span>Tech News</span>
+                </label>
+
+                <label>
+                    <input type="checkbox" value="Funny gaming technology meme">
+                    <span>Gaming Tech Meme</span>
+                </label>
+
             </div>
 
-            <div class="detail">
-                <span class="label">DIFFICULTY</span>
-                <p id="difficulty"></p>
+            <textarea
+                id="reels"
+                placeholder="Or enter your own Reel descriptions, one per line..."></textarea>
+
+            <button onclick="analyzeReels()">
+                🔍 Analyze My Interests
+            </button>
+
+        </div>
+
+        <!-- Results -->
+        <div class="card result" id="result">
+
+            <h2>🎯 AI Recommendation</h2>
+
+            <div class="result-box">
+                <span class="label">INTEREST DETECTED</span>
+                <p id="interest"></p>
             </div>
 
-            <div class="detail">
-                <span class="label">CONFIDENCE</span>
-                <p id="confidence"></p>
+            <div class="result-box">
+                <span class="label">WHY</span>
+                <p id="why"></p>
+            </div>
+
+            <div class="result-box">
+                <span class="label">RECOMMENDED TECH REEL</span>
+                <p class="recommendation" id="recommendation"></p>
+            </div>
+
+            <div class="details">
+
+                <div class="detail">
+                    <span class="label">CATEGORY</span>
+                    <p id="category"></p>
+                </div>
+
+                <div class="detail">
+                    <span class="label">DIFFICULTY</span>
+                    <p id="difficulty"></p>
+                </div>
+
+                <div class="detail">
+                    <span class="label">CONFIDENCE</span>
+                    <p id="confidence"></p>
+                </div>
+
+            </div>
+
+            <div class="result-box">
+                <span class="label">🛡️ RECOMMENDATION QUALITY</span>
+
+                <div class="quality-details">
+
+                    <div>
+                        <strong>Educational Value</strong>
+                        <p id="educational_value"></p>
+                    </div>
+
+                    <div>
+                        <strong>Hype Risk</strong>
+                        <p id="hype_score">0/10</p>
+                    </div>
+
+                    <div>
+                        <strong>Hype Filter</strong>
+                        <p id="hype_filter"></p>
+                    </div>
+
+                    <div>
+                        <strong>Final Score</strong>
+                        <p id="final_score"></p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="result-box">
+                <span class="label">🧠 DECISION EXPLANATION</span>
+
+                <div class="quality-details">
+
+                    <div>
+                        <strong>Candidates Evaluated</strong>
+                        <p id="candidates_evaluated"></p>
+                    </div>
+
+                    <div>
+                        <strong>Hype Candidates Rejected</strong>
+                        <p id="rejected_candidates"></p>
+                    </div>
+
+                    <div>
+                        <strong>Why Selected</strong>
+                        <p id="selected_reason"></p>
+                    </div>
+
+                </div>
             </div>
 
         </div>
 
-
-        <div class="result-box">
-
-    <span class="label">
-        🛡️ RECOMMENDATION QUALITY
-    </span>
-
-    <div class="quality-details">
-
-    <div>
-        <strong>Educational Value</strong>
-        <p id="educational_value"></p>
     </div>
 
-    <div>
-        <strong>Hype Risk</strong>
-        <p id="hype_score">0/10</p>
+</section>
+
+<!-- About -->
+<section class="about-section" id="about">
+
+    <div class="section-heading">
+        <span>ABOUT THE PROJECT</span>
+        <h2>Technology With Purpose</h2>
+        <p>
+            TechReel AI is designed to make short-form technology
+            content more useful by identifying interests and
+            recommending educational content instead of hype.
+        </p>
     </div>
 
-    <div>
-        <strong>Hype Filter</strong>
-        <p id="hype_filter"></p>
-    </div>
+</section>
 
-    <div>
-        <strong>Final Score</strong>
-        <p id="final_score"></p>
-    </div>
-
-</div>
-<div class="result-box">
-
-    <span class="label">
-        🧠 DECISION EXPLANATION
-    </span>
-
-    <div class="quality-details">
-
-        <div>
-            <strong>Candidates Evaluated</strong>
-            <p id="candidates_evaluated"></p>
-        </div>
-
-        <div>
-            <strong>Hype Candidates Rejected</strong>
-            <p id="rejected_candidates"></p>
-        </div>
-
-        <div>
-            <strong>Why Selected</strong>
-            <p id="selected_reason"></p>
-        </div>
-
-    </div>
-
-</div>
+<!-- Footer -->
+<footer class="footer">
+    <h2>TechReel <span>AI</span></h2>
+    <p>Make your scrolling more useful.</p>
+    <p class="copyright">© 2026 TechReel AI. All rights reserved.</p>
+</footer>
 
 <script>
 async function analyzeReels() {
 
-    const textarea =
-        document.getElementById("reels").value;
+    const textarea = document.getElementById("reels").value;
 
-    // Get selected sample Reels
-    const selectedReels =
-        Array.from(
-            document.querySelectorAll(
-                '.sample-reels input:checked'
-            )
-        ).map(
-            checkbox => checkbox.value
-        );
+    const selectedReels = Array.from(
+        document.querySelectorAll('.sample-reels input:checked')
+    ).map(checkbox => checkbox.value);
 
-    // Get manually entered Reels
-    const manualReels =
-        textarea
+    const manualReels = textarea
         .split("\n")
         .map(reel => reel.trim())
-        .filter(
-            reel => reel.length > 0
-        );
+        .filter(reel => reel.length > 0);
 
-    // Combine both
-    const reels = [
-        ...selectedReels,
-        ...manualReels
-    ];
+    const reels = [...selectedReels, ...manualReels];
 
-    // Need at least 3 Reels
     if (reels.length < 3) {
-
-        alert(
-            "Please select or enter at least 3 Reels."
-        );
-
+        alert("Please select or enter at least 3 Reels.");
         return;
     }
 
     try {
 
-        const response =
-            await fetch(
-                "/analyze",
-                {
-                    method: "POST",
+        const response = await fetch("/analyze", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ reels: reels })
+        });
 
-                    headers: {
-                        "Content-Type":
-                            "application/json"
-                    },
-
-                    body: JSON.stringify({
-                        reels: reels
-                    })
-                }
-            );
-
-        const data =
-            await response.json();
+        const data = await response.json();
 
         if (data.error) {
-
             alert(data.error);
-
             return;
         }
 
-        document.getElementById(
-            "interest"
-        ).textContent =
-            data.interest;
+        document.getElementById("interest").textContent = data.interest;
+        document.getElementById("why").textContent = data.why;
+        document.getElementById("recommendation").textContent = data.recommendation;
+        document.getElementById("category").textContent = data.category;
+        document.getElementById("difficulty").textContent = data.difficulty;
+        document.getElementById("confidence").textContent = data.confidence;
 
-        document.getElementById(
-            "why"
-        ).textContent =
-            data.why;
+        document.getElementById("educational_value").textContent =
+            data.educational_value + "/10";
 
-        document.getElementById(
-            "recommendation"
-        ).textContent =
-            data.recommendation;
+        document.getElementById("hype_filter").textContent =
+            data.is_hype ? "⚠️ Hype Detected" : "✅ Passed";
 
-        document.getElementById(
-            "category"
-        ).textContent =
-            data.category;
+        document.getElementById("final_score").textContent = data.final_score;
 
-        document.getElementById(
-            "difficulty"
-        ).textContent =
-            data.difficulty;
+        document.getElementById("candidates_evaluated").textContent =
+            data.candidates_evaluated;
 
-        document.getElementById(
-            "confidence"
-        ).textContent =
-            data.confidence;
+        document.getElementById("rejected_candidates").textContent =
+            data.rejected_candidates.length;
 
-      document.getElementById(
-    "educational_value"
-).textContent =
-    data.educational_value + "/10";
+        document.getElementById("selected_reason").textContent =
+            data.selected_reason;
 
-document.getElementById(
-    "hype_filter"
-).textContent =
-    data.is_hype
-        ? "⚠️ Hype Detected"
-        : "✅ Passed";
+        document.getElementById("result").style.display = "block";
 
-document.getElementById(
-    "final_score"
-).textContent =
-    data.final_score;
-document.getElementById(
-    "candidates_evaluated"
-).textContent =
-    data.candidates_evaluated;
-
-document.getElementById(
-    "rejected_candidates"
-).textContent =
-    data.rejected_candidates.length;
-
-document.getElementById(
-    "selected_reason"
-).textContent =
-    data.selected_reason;
-        document.getElementById(
-            "result"
-        ).style.display =
-            "block";
-
-        document.getElementById(
-            "result"
-        ).scrollIntoView({
+        document.getElementById("result").scrollIntoView({
             behavior: "smooth"
         });
 
-    }
+    } catch (error) {
 
-    catch (error) {
-
-        alert(
-            "Something went wrong. " +
-            "Make sure the Flask server is running."
-        );
-
+        alert("Something went wrong. Make sure the Flask server is running.");
         console.error(error);
+
     }
 }
-
 </script>
 
 </body>
